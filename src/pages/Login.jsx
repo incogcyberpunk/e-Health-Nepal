@@ -12,7 +12,7 @@ const mockUser = {
   address: 'Kathmandu, Nepal'
 };
 
-function Login({ onLogin }) {
+function Login({ onLogin, onBack  }) {
   const [nidNumber, setNidNumber] = useState('');
   const [loading, setLoading] = useState(false);
   const { isDarkMode, toggleDarkMode } = useDarkMode();
@@ -33,6 +33,16 @@ function Login({ onLogin }) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-indigo-900 flex items-center justify-center p-4">
       <div className="max-w-md w-full">
+        {/* Add Back Button */}
+        {onBack && (
+          <button 
+            onClick={onBack}
+            className="mb-4 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center"
+          >
+            ← Back to portal selection
+          </button>
+        )}
+        
         {/* Dark Mode Toggle */}
         <div className="flex justify-end mb-4">
           <button
